@@ -7,6 +7,7 @@ import io.github.libxposed.api.XposedInterface.Hooker
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface.HotReloadedParam
 import io.github.libxposed.api.XposedModuleInterface.HotReloadingParam
+import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.SystemServerStartingParam
 import java.lang.reflect.Executable
 import java.lang.reflect.Method
@@ -86,6 +87,42 @@ class NotYourJobEntry : XposedModule() {
         val classLoader = param.classLoader
         systemClassLoader = classLoader
         applySystemServer(classLoader)
+    }
+
+    override fun onPackageLoaded(param: PackageLoadedParam) {
+        if (param.packageName == "com.oplus.notificationmanager" && param.isFirstPackage) {
+            applyNotificationCenterUnlock(param.getDefaultClassLoader())
+        }
+    }
+
+    // ColorOS 16: 通知中心在本地资源里维护品牌锁定名单(一加/OPPO/realme 各一份),
+    // 命中且当前开启的包, 其"允许通知"开关被 UI 层禁用, 与系统权限状态无关。
+    // 令名单查询返回空表, 三个消费方(详情页/列表项/控制器)一并无锁,
+    // 服务端 canModifyNotificationPermission 检查由 system_server 侧剥位放行。
+    private fun applyNotificationCenterUnlock(classLoader: ClassLoader) {
+        try {
+            val backend = findClassOrNull(classLoader, "com.oplus.notificationmanager.NotificationBackend")
+            if (backend == null) {
+                log(Log.WARN, TAG, "notification center backend not found, local lock untouched")
+                return
+            }
+            val firstHit = AtomicBoolean(true)
+            backend.declaredMethods
+                .filter { it.name == "getAllowNotificationSwitchDisabledByLocalConfig" && it.parameterCount == 0 }
+                .forEach { method ->
+                    hookE(method).intercept { _ ->
+                        if (firstHit.compareAndSet(true, false)) {
+                            log(Log.INFO, TAG, "notification center unlocked: brand local config list ignored")
+                        }
+                        emptyList<String>()
+                    }
+                }
+            deopt(classLoader, "com.oplus.notificationmanager.property.uicontroller.PropertyUIController", listOf("notDisabledByLocalConfig", "getAppsDisabledByConfig"))
+            deopt(classLoader, "com.oplus.notificationmanager.viewholder.AppNotificationSettingViewHolder", listOf("isSwitchEnabled"))
+            log(Log.INFO, TAG, "notification center scope ready")
+        } catch (t: Throwable) {
+            log(Log.ERROR, TAG, "notification center unlock failed", t)
+        }
     }
 
     override fun onHotReloading(param: HotReloadingParam): Boolean {
