@@ -1,4 +1,4 @@
-# NotYourJob（不关你事）
+# NotYourJob（不归你管）
 
 简体中文 | [English](README.md)
 
@@ -8,7 +8,7 @@
 
 在不少 Android 手机上，许多预装或系统应用的运行时权限开关（如通知、定位等）在「系统设置」里会被系统锁死成灰色，机主自己也点不动、关不掉。
 
-**不关你事（NotYourJob）** 是一个面向个人设备自主管理与 Android 权限机制研究的极简 LSPosed（`libxposed` API 102）模块：
+**不归你管（NotYourJob）** 是一个面向个人设备自主管理与 Android 权限机制研究的极简 LSPosed（`libxposed` API 102）模块：
 
 - **解锁灰显开关**：在个人已 Root 设备上，让系统设置里原本被锁定置灰的运行时权限与通知开关恢复可操作状态
 - **极致干净**：没有桌面图标、没有 Activity、没有设置页、没有后台常驻、没有广告
@@ -21,7 +21,7 @@
 前置条件：个人已 Root 设备，并安装了 [LSPosed](https://github.com/LSPosed/LSPosed)（或兼容 `libxposed` API 102 的框架）。
 
 1. 安装本模块 APK *（装完桌面没有图标，这是刻意设计）*
-2. 打开 **LSPosed → 模块 → 不关你事 → 启用**
+2. 打开 **LSPosed → 模块 → 不归你管 → 启用**
    *（作用域已静态内置为 `system`，无需手动勾选其他应用）*
 3. 重启设备
 4. 前往 **系统设置 → 应用管理**，即可正常操作原本灰显的运行时权限或通知开关
@@ -46,7 +46,7 @@
 
 - **[BehaveYourself（管好自己）](https://github.com/Huai-Tian/BehaveYourself)** — 下拉控制中心一键全局禁用摄像头与麦克风（免 Root，基于 Shizuku）
 - **[DoNotComplain（不许抱怨）](https://github.com/Huai-Tian/DoNotComplain)** — 关掉应用通知后，让 App 不再弹“请开启通知”的烦人提示
-- **NotYourJob（不关你事）** — 本仓库
+- **NotYourJob（不归你管）** — 本仓库
 
 ## ⚖️ 免责声明
 

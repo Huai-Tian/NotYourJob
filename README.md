@@ -1,4 +1,4 @@
-# NotYourJob（不关你事）
+# NotYourJob（不归你管）
 
 [简体中文](README_ZH.md) | English
 
@@ -46,7 +46,7 @@ The compiled APK is output under `app/build/outputs/apk/release/`.
 
 - **[BehaveYourself（管好自己）](https://github.com/Huai-Tian/BehaveYourself)** — One-tap Quick Settings kill-switches for camera & microphone (no root, powered by Shizuku)
 - **[DoNotComplain（不许抱怨）](https://github.com/Huai-Tian/DoNotComplain)** — Silences in-app "please enable notifications" nags when you turned notifications off
-- **NotYourJob（不关你事）** — This repository
+- **NotYourJob（不归你管）** — This repository
 
 ## ⚖️ Disclaimer
 
