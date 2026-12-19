@@ -137,7 +137,8 @@ class NotYourJobEntry : XposedModule() {
                 deopt(classLoader, "com.android.server.pm.PackageManagerService", listOf("getPermissionFlags"))
                 deopt(classLoader, "com.android.server.pm.permission.PermissionManagerService", PERM_28_34_CALLERS)
                 // SDK 28-29: 默认授权策略经 InternalImpl 进程内直调, 该链同样有内联风险
-                deopt(classLoader, "com.android.server.pm.permission.PermissionManagerService\$PermissionManagerInternalImpl", listOf("getPermissionFlagsTEMP"))
+                deopt(classLoader,
+                    $$"com.android.server.pm.permission.PermissionManagerService$PermissionManagerInternalImpl", listOf("getPermissionFlagsTEMP"))
                 deopt(classLoader, "com.android.server.pm.DefaultPermissionGrantPolicy", DPGP_CALLERS)
             }
             in 31..32 -> {
@@ -236,12 +237,16 @@ class NotYourJobEntry : XposedModule() {
         }
         methodsMatching(helperClass, "isImportanceLocked", String::class.java, Int::class.java).forEach { method ->
             val firstHit = AtomicBoolean(true)
-            hookE(method).intercept(Hooker { chain ->
+            hookE(method).intercept { chain ->
                 if (firstHit.compareAndSet(true, false)) {
-                    log(Log.INFO, TAG, "importance unlocked: pkg=${chain.getArg(0)} uid=${chain.getArg(1)}")
+                    log(
+                        Log.INFO,
+                        TAG,
+                        "importance unlocked: pkg=${chain.getArg(0)} uid=${chain.getArg(1)}"
+                    )
                 }
                 false
-            })
+            }
         }
     }
 
@@ -265,11 +270,11 @@ class NotYourJobEntry : XposedModule() {
 
     // 整包读取: 构造剥位副本返回, 绝不回写内部状态
     private fun hookMapStripper(method: Method, mask: Int) {
-        hookE(method).intercept(Hooker { chain ->
+        hookE(method).intercept { chain ->
             val result = chain.proceed()
             val stripped = copyIndexedMapWithStrippedFlags(result, mask)
-            if (stripped != null) stripped else result
-        })
+            stripped ?: result
+        }
     }
 
     // ------------------------------------------------------------------
