@@ -1,0 +1,10 @@
+[versions]
+agp = "9.5.3"
+junit = "4.13.2"
+
+[libraries]
+libxposed-api = { group = "io.github.libxposed", name = "api", version = "102.0.0" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
