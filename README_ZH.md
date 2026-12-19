@@ -44,7 +44,7 @@
 
 ## 同家族项目
 
-- **[BehaveYourself（管好自己）](https://github.com/Huai-Tian/BehaveYourself)** — 下拉控制中心一键全局禁用摄像头与麦克风（免 Root，基于 Shizuku）
+- **[GuessWhat（不告诉你）](https://github.com/Huai-Tian/GuessWhat)** — 下拉控制中心一键全局禁用摄像头与麦克风（免 Root，基于 Shizuku）
 - **[DoNotComplain（不许抱怨）](https://github.com/Huai-Tian/DoNotComplain)** — 关掉应用通知后，让 App 不再弹“请开启通知”的烦人提示
 - **NotYourJob（不归你管）** — 本仓库
 

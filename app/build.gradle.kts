@@ -32,6 +32,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.annotation)
     compileOnly(libs.libxposed.api)
     testImplementation(libs.junit)
 }

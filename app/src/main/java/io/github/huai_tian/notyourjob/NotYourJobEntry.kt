@@ -1,7 +1,9 @@
 package io.github.huai_tian.notyourjob
 
+import android.annotation.TargetApi
 import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import io.github.libxposed.api.XposedInterface.HookBuilder
 import io.github.libxposed.api.XposedInterface.Hooker
 import io.github.libxposed.api.XposedModule
@@ -89,9 +91,10 @@ class NotYourJobEntry : XposedModule() {
         applySystemServer(classLoader)
     }
 
+    @RequiresApi(Build.VERSION_CODES.Q)
     override fun onPackageLoaded(param: PackageLoadedParam) {
         if (param.packageName == "com.oplus.notificationmanager" && param.isFirstPackage) {
-            applyNotificationCenterUnlock(param.getDefaultClassLoader())
+            applyNotificationCenterUnlock(param.defaultClassLoader)
         }
     }
 

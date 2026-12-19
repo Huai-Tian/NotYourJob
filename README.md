@@ -44,7 +44,7 @@ The compiled APK is output under `app/build/outputs/apk/release/`.
 
 ## Related projects (The Trilogy)
 
-- **[BehaveYourself（管好自己）](https://github.com/Huai-Tian/BehaveYourself)** — One-tap Quick Settings kill-switches for camera & microphone (no root, powered by Shizuku)
+- **[GuessWhat（不告诉你）](https://github.com/Huai-Tian/GuessWhat)** — One-tap Quick Settings kill-switches for camera & microphone (no root, powered by Shizuku)
 - **[DoNotComplain（不许抱怨）](https://github.com/Huai-Tian/DoNotComplain)** — Silences in-app "please enable notifications" nags when you turned notifications off
 - **NotYourJob（不归你管）** — This repository
 
