@@ -18,8 +18,6 @@ android {
 
     buildTypes {
         release {
-            // 调试阶段用 debug 签名, 正式发布时替换为自有签名
-            signingConfig = signingConfigs.getByName("debug")
             optimization {
                 enable = true
             }
